@@ -1,0 +1,26 @@
+# Build outputs
+bin/
+obj/
+.vs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Demo runtime artifacts
+*.log
+gateway-ledger.log
+workflow-ledger.log
+workflow-run-id.txt
+workflow-approved.txt
+orchestration-*.txt
+.workflow-checkpoints/
+session-*.json
+chat-history-*.json
+.env
+
+# Preview packages are built locally by build-preview-packages.ps1
+packages/*.nupkg
+packages/*.snupkg

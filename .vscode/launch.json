@@ -1,0 +1,110 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1a. BEFORE: Plain MAF - Start (Kill with Ctrl+C during Turn 2)",
+      "type": "coreclr",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/dotnet/01_Before_PlainMaf/Before_PlainMaf.csproj",
+      "program": "${workspaceFolder}/dotnet/01_Before_PlainMaf/bin/Debug/net10.0/Before_PlainMaf.dll",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "1b. BEFORE: Plain MAF - Continue after Crash (--continue)",
+      "type": "coreclr",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/dotnet/01_Before_PlainMaf/Before_PlainMaf.csproj",
+      "program": "${workspaceFolder}/dotnet/01_Before_PlainMaf/bin/Debug/net10.0/Before_PlainMaf.dll",
+      "args": ["--continue"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "2a. AFTER: Durable MAF - Start (Kill with Ctrl+C during Turn 2)",
+      "type": "coreclr",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/dotnet/02_After_DurableMaf/After_DurableMaf.csproj",
+      "program": "${workspaceFolder}/dotnet/02_After_DurableMaf/bin/Debug/net10.0/After_DurableMaf.dll",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "2b. AFTER: Durable MAF - Continue after Crash (--continue)",
+      "type": "coreclr",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/dotnet/02_After_DurableMaf/After_DurableMaf.csproj",
+      "program": "${workspaceFolder}/dotnet/02_After_DurableMaf/bin/Debug/net10.0/After_DurableMaf.dll",
+      "args": ["--continue"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "3a. BONUS: Orchestrated Tool + Session Wakeup - Start (Kill with Ctrl+C)",
+      "type": "coreclr",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/dotnet/03_After_OrchestratedTool/After_OrchestratedTool.csproj",
+      "program": "${workspaceFolder}/dotnet/03_After_OrchestratedTool/bin/Debug/net10.0/After_OrchestratedTool.dll",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "3b. BONUS: Orchestrated Tool + Session Wakeup - Continue (--continue)",
+      "type": "coreclr",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/dotnet/03_After_OrchestratedTool/After_OrchestratedTool.csproj",
+      "program": "${workspaceFolder}/dotnet/03_After_OrchestratedTool/bin/Debug/net10.0/After_OrchestratedTool.dll",
+      "args": ["--continue"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "4a. WORKFLOW BEFORE: Plain MAF + CheckpointManager - Start (Ctrl+C in SecurityAuditor)",
+      "type": "coreclr",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/dotnet/04_Before_PlainWorkflow/Before_PlainWorkflow.csproj",
+      "program": "${workspaceFolder}/dotnet/04_Before_PlainWorkflow/bin/Debug/net10.0/Before_PlainWorkflow.dll",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "4b. WORKFLOW BEFORE: Plain MAF + CheckpointManager - Continue (--continue)",
+      "type": "coreclr",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/dotnet/04_Before_PlainWorkflow/Before_PlainWorkflow.csproj",
+      "program": "${workspaceFolder}/dotnet/04_Before_PlainWorkflow/bin/Debug/net10.0/Before_PlainWorkflow.dll",
+      "args": ["--continue"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "5a. WORKFLOW AFTER: Durable MAF Workflow - Start (Ctrl+C in SecurityAuditor)",
+      "type": "coreclr",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/dotnet/05_After_DurableWorkflow/After_DurableWorkflow.csproj",
+      "program": "${workspaceFolder}/dotnet/05_After_DurableWorkflow/bin/Debug/net10.0/After_DurableWorkflow.dll",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "5b. WORKFLOW AFTER: Send Offline Approval While Worker Stopped (--approve)",
+      "type": "coreclr",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/dotnet/05_After_DurableWorkflow/After_DurableWorkflow.csproj",
+      "program": "${workspaceFolder}/dotnet/05_After_DurableWorkflow/bin/Debug/net10.0/After_DurableWorkflow.dll",
+      "args": ["--approve"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "5c. WORKFLOW AFTER: Durable MAF Workflow - Continue (--continue)",
+      "type": "coreclr",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/dotnet/05_After_DurableWorkflow/After_DurableWorkflow.csproj",
+      "program": "${workspaceFolder}/dotnet/05_After_DurableWorkflow/bin/Debug/net10.0/After_DurableWorkflow.dll",
+      "args": ["--continue"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}
