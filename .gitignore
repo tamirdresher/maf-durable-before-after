@@ -20,7 +20,3 @@ orchestration-*.txt
 session-*.json
 chat-history-*.json
 .env
-
-# Preview packages are built locally by build-preview-packages.ps1
-packages/*.nupkg
-packages/*.snupkg

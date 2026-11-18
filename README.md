@@ -20,15 +20,9 @@ The goal is to show the difference between saving state (like a `ChatHistoryProv
      docker run -d --name dts-emulator -p 8080:8080 -p 8082:8082 mcr.microsoft.com/dts/dts-emulator:latest
      ```
 
-     The local emulator listens on `http://localhost:8080` and exposes the dashboard at `http://localhost:8082`.
+     The local emulator listens on `http://localhost:8080` and exposes the dashboard at `http://localhost:8082`. In the dashboard, **Orchestrations** shows the `03` and `05` runs and **Agents** lists the `BillingAgent` sessions. Their Timeline stays empty because `FileChatHistoryProvider`, not the agent entity, owns the transcript.
 
-2. Build the preview `Microsoft.Agents.AI.DurableTask` packages into `./packages`. They are not on nuget.org yet, so this script packs them from the public [agent-framework-durable-extension](https://github.com/microsoft/agent-framework-durable-extension) source at their release tags:
-
-```powershell
-.\build-preview-packages.ps1
-```
-
-3. Build the .NET 10 solution (`NuGet.Config` maps the preview package to `./packages` and everything else to nuget.org):
+2. Build the .NET 10 solution. All packages, including the GA `Microsoft.Agents.AI.DurableTask` `1.16.0`, restore from nuget.org:
 
 ```powershell
 dotnet build .\MafDurableDemo.sln
@@ -44,11 +38,11 @@ Both `01_Before_PlainMaf` and `02_After_DurableMaf` use the exact same `BillingA
 
 The only code difference in `02_After_DurableMaf/Program.cs` is registering the agent with `services.ConfigureDurableAgents(...)`.
 
-Because the agent uses a custom `ChatHistoryProvider`, Durable Agents (`Microsoft.Agents.AI.DurableTask` `1.16.0-preview.261029.1` and later) need two small things that plain MAF ignores:
+Because the agent uses a custom `ChatHistoryProvider`, Durable Agents (`Microsoft.Agents.AI.DurableTask` `1.16.0`) need two small things that plain MAF ignores:
 * The registration sets a stable provider key: `configureHistory: history => history.ProviderKey = new("billing.history.v1")`.
 * `FileChatHistoryProvider` writes a non-empty value for its declared `file-chat-history` state key into `session.StateBag`.
 
-Without them, the agent entity rejects the turn and, in this preview, the caller's `RunAsync` keeps waiting instead of throwing. `03_After_OrchestratedTool` uses the same registration.
+Without them, the agent entity rejects the turn (for a missing `ProviderKey`, the worker logs `DurableAgentHistoryBindingMismatchException`) and the caller's `RunAsync` keeps waiting instead of throwing. `03_After_OrchestratedTool` uses the same registration.
 
 ### 1. Run `01_Before_PlainMaf` (Plain MAF with `ChatHistoryProvider`)
 
@@ -189,7 +183,25 @@ What to expect:
 
 ## Python Samples
 
-The `python/` folder contains the Python equivalents for Part 1 (`01_before_plain_maf.py` and `02_after_durable_maf.py`), using `FOUNDRY_PROJECT_ENDPOINT` and `FOUNDRY_MODEL`:
+The `python/` folder contains the Python equivalents for Part 1 (`01_before_plain_maf.py` and `02_after_durable_maf.py`), using `FOUNDRY_PROJECT_ENDPOINT` and `FOUNDRY_MODEL`.
+
+Install the GA `agent-framework-durabletask` `1.0.0` package and its dependencies (Python 3.11+):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r .\python\requirements.txt
+```
+
+The durable sample writes durable agent state schema 2.0, which requires an explicit deployment mode. Set it once in the shell, and only for a task hub used by these samples alone (such as the local emulator):
+
+```powershell
+$env:DURABLE_AGENTS_DEPLOYMENT_MODE = "isolated_v2"
+```
+
+Without it, `DurableAIAgentWorker` fails at startup with `ValueError: Schema 2 requires an explicit deployment strategy...`.
+
+Run the samples:
 
 ```powershell
 # Before (Plain MAF with FileHistoryProvider):
