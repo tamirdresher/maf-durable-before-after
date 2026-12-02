@@ -1,6 +1,6 @@
 // ============================================================================
 // BEFORE: Plain MAF Workflow (Dynamic Fan-Out / Map-Reduce + CheckpointManager)
-// Uses FunctionExecutor / BindAsExecutor lambdas (no custom Executor classes!)
+// Uses FunctionExecutor lambdas; the fan-in reducer is bound with WorkflowDemoSetup.BindFanIn
 // ============================================================================
 using Microsoft.Agents.AI.Workflows;
 using Microsoft.Agents.AI.Workflows.Checkpointing;

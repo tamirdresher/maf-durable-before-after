@@ -6,6 +6,15 @@ The goal is to show the difference between saving state (like a `ChatHistoryProv
 
 ## Prerequisites
 
+> [!IMPORTANT]
+> If `DURABLE_TASK_SCHEDULER_CONNECTION_STRING` is already set in your environment (for example, a user-level variable pointing at a real Azure scheduler), the durable samples use it, even when the local emulator is running. To force the local emulator, set it in the current shell:
+>
+> ```powershell
+> $env:DURABLE_TASK_SCHEDULER_CONNECTION_STRING = "Endpoint=http://localhost:8080;TaskHub=default;Authentication=None"
+> ```
+>
+> The durable samples (`02`, `03`, `05` and `python/02_after_durable_maf.py`) print the scheduler they use at startup, for example `[DTS: http://localhost:8080 | TaskHub=default]`. It is the first output line (in `02` and `03` it follows the `[Model: ...]` line).
+
 1. Configure a Durable Task Scheduler (DTS) backend (choose **Option A: Real Azure DTS** or **Option B: Local Docker Emulator**):
 
    * **Option A: Connect to a real Azure Durable Task Scheduler** (requires `az login` and the `Durable Task Data Contributor` role on the scheduler/task hub):
@@ -28,7 +37,7 @@ The goal is to show the difference between saving state (like a `ChatHistoryProv
 dotnet build .\MafDurableDemo.sln
 ```
 
-Note on LLM configuration: If `FOUNDRY_PROJECT_ENDPOINT` and `FOUNDRY_MODEL` are set in your environment, the .NET agent samples will use your Azure AI Foundry deployment. If they are not set, `DemoSetup.cs` falls back to a local mock chat client that calls the exact same tool so you can run everything offline.
+Note on LLM configuration: If `FOUNDRY_PROJECT_ENDPOINT` and `FOUNDRY_MODEL` are set in your environment, the .NET agent samples will use your Azure AI Foundry deployment. If they are not set, `DemoSetup.cs` falls back to a local mock chat client that calls the exact same tool so you can run everything offline. Set `MAF_DEMO_OFFLINE=1` to force the mock even when they are set. The Python samples have no offline mode: they require both variables and sign in with `az login` (`AzureCliCredential`).
 
 ---
 
@@ -36,7 +45,7 @@ Note on LLM configuration: If `FOUNDRY_PROJECT_ENDPOINT` and `FOUNDRY_MODEL` are
 
 Both `01_Before_PlainMaf` and `02_After_DurableMaf` use the exact same `BillingAgent`, the same `IssueSlaCreditAsync` tool (which waits 8 seconds to simulate bank settlement before writing to `gateway-ledger.log`), and the same `FileChatHistoryProvider` (which saves completed turns to `chat-history-sla-cust-42.json`).
 
-The only code difference in `02_After_DurableMaf/Program.cs` is registering the agent with `services.ConfigureDurableAgents(...)`.
+The only code difference in `02_After_DurableMaf/Program.cs` is registering the agent with `services.ConfigureDurableAgents(...)`, including the `ProviderKey` described below.
 
 Because the agent uses a custom `ChatHistoryProvider`, Durable Agents (`Microsoft.Agents.AI.DurableTask` `1.16.0`) need two small things that plain MAF ignores:
 * The registration sets a stable provider key: `configureHistory: history => history.ProviderKey = new("billing.history.v1")`.
@@ -177,7 +186,7 @@ What to expect:
 * With `ConfigureDurableWorkflows`, each parallel branch in the fan-out runs as its own Durable Task activity (`CallActivityAsync`), and `OnCallApproval` (`RequestPort`) waits on a durable external event (`WaitForExternalEvent`) at zero compute.
 * When you run `--approve` while the worker is down, DTS durably buffers the `OnCallApproval` event in the orchestration mailbox (whereas running `dotnet run --project .\dotnet\04_Before_PlainWorkflow --no-build -- --approve` fails because Plain MAF has no external mailbox when the process is stopped).
 * When the new worker starts with `--continue`, it skips `TriageIncident`, `LogsAnalyzer`, and `MetricsAnalyzer` (already committed before the crash), finishes `SecurityAuditor` and `RootCauseSynthesizer`, immediately consumes the buffered approval sent while the worker was stopped, and runs `ExecuteRemediation` (or if you did not run `--approve` first, it pauses at `OnCallApproval` and prompts you for Enter).
-* `workflow-ledger.log` shows 6 total entries across the two worker PIDs and the offline approval PID, with zero duplicate executions.
+* `workflow-ledger.log` shows 6 total entries across the two worker PIDs, with zero duplicate executions (the `ExecuteRemediation` entry also names the PID that sent the offline approval).
 
 ---
 

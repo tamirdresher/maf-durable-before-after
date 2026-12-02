@@ -1,5 +1,5 @@
 // ============================================================================
-// Shared Workflow Demo Helpers (100% Identical in 04 & 05)
+// Shared Workflow Demo Helpers (04 & 05; 05 adds the DTS client helpers)
 // ============================================================================
 using System.Diagnostics;
 using System.Runtime.InteropServices;

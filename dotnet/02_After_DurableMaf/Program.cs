@@ -88,7 +88,7 @@ if (!isContinue)
 }
 else
 {
-    // Restarted after crash: FileChatHistoryProvider loads chat-history.json automatically!
+    // Restarted after crash: FileChatHistoryProvider loads chat-history-sla-cust-42.json automatically!
     Console.WriteLine("\n📨 [Turn 3] You: \"What is my outage ticket, and was my $350 SLA credit settled?\"");
     AgentResponse turn3 = await agent.RunAsync("What is my outage ticket, and was my $350 SLA credit settled?", session);
     Console.WriteLine($"\n🤖 [Turn 3] BillingAgent: {turn3.Text}");

@@ -1,6 +1,6 @@
 // ============================================================================
 // AFTER: Durable MAF Workflow (100% Same Lambda Fan-Out / Map-Reduce + DTS)
-// Uses FunctionExecutor / BindAsExecutor lambdas (no custom Executor classes!)
+// Uses FunctionExecutor lambdas; the fan-in reducer is bound with WorkflowDemoSetup.BindFanIn
 // ============================================================================
 using Microsoft.Agents.AI.DurableTask;
 using Microsoft.Agents.AI.DurableTask.Workflows;
